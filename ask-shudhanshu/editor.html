@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My skills · Ask Shudhanshu</title>
+<style>
+* {box-sizing:border-box}
+body {margin:0 auto;max-width:1120px;padding:24px;background:#f8f9fd;color:#1a2037;font:16px/1.5 system-ui}
+h1 {font-size:clamp(32px,5vw,54px);letter-spacing:-.06em;margin:12px 0}
+p {color:#4f5872;margin:8px 0}
+header,form {display:flex;align-items:center;flex-wrap:wrap;gap:12px;padding:15px 0}
+header {position:sticky;top:0;background:#f8f9fd;z-index:1;border-bottom:1px solid #dde0ee}
+input,button,select {font:inherit;padding:11px;border:1px solid #dbdfed;border-radius:10px;background:white;color:inherit;min-width:0}
+input {flex:1;min-width:150px}
+button {background:#5339ce;color:white;cursor:pointer;font-weight:600}
+button:disabled {opacity:.55}
+details {background:white;border:1px solid #e0e3ec;border-radius:16px;margin:12px 0;padding:18px}
+summary {cursor:pointer;font-weight:650;font-size:18px}
+section {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,295px),1fr));gap:10px 24px;margin-top:16px}
+label {display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14px;overflow-wrap:anywhere}
+select {padding:8px;font-size:13px;max-width:56%}
+select.chosen {background:#efedff;color:#4930b5;border-color:#bfb3ff}
+small {color:#6c7288;font-weight:400}
+</style>
+<h1>My skills</h1>
+<p>Choose the tools you know. Only rated skills appear in your assistant’s answers. Leave the rest blank.</p>
+<p>1 · Learning &nbsp; 2 · Can work with guidance &nbsp; 3 · Can build independently &nbsp; 4 · Advanced &nbsp; 5 · Expert</p>
+<header>
+<input id="search" type="search" placeholder="Find a skill or category" aria-label="Find a skill or category">
+<span id="count"></span>
+<button id="save" disabled>Save to assistant</button>
+<span role="status" id="status"></span>
+</header>
+<main></main>
+<form><input required maxlength="60" placeholder="Add another skill" aria-label="Custom skill"><button>Add skill</button></form>
+<script type="module">
+const find = selector => document.querySelector(selector);
+const status = find('#status');
+const save = find('#save');
+const search = find('#search');
+const main = find('main');
+const levels = ['Unlisted', '1 · Learning', '2 · Guided', '3 · Independent', '4 · Advanced', '5 · Expert'];
+const {catalog, skills} = await fetch('/data').then(r => r.json());
+const known = Object.values(catalog).flat();
+catalog.Custom = Object.keys(skills).filter(name => !known.includes(name));
+let revision = 0;
+let dirty = false;
+
+function update() {
+  find('#count').textContent = Object.keys(skills).length + ' selected';
+  save.disabled = !dirty;
+}
+
+function render() {
+  main.replaceChildren();
+  const query = search.value.trim().toLowerCase();
+  for (const [group, names] of Object.entries(catalog)) {
+    const matches = names.filter(name => (group+' '+name).toLowerCase().includes(query));
+    if (!matches.length) continue;
+    const details = document.createElement('details');
+    details.open = Boolean(query) || !main.children.length || group === 'Custom';
+    const title = document.createElement('summary');
+    title.textContent = group + ' (' + matches.length + ')';
+    const rows = document.createElement('section');
+    for (const name of matches) {
+      const label = document.createElement('label');
+      label.textContent = name;
+      const select = document.createElement('select');
+      levels.forEach((level, index) => select.add(new Option(level, String(index))));
+      select.value = String(Object.hasOwn(skills,name) ? skills[name] : 0);
+      select.classList.toggle('chosen', select.value !== '0');
+      select.onchange = () => {
+        const level = Number(select.value);
+        if (level) skills[name] = level;
+        else delete skills[name];
+        revision++;
+        dirty = true;
+        status.textContent = 'Unsaved changes';
+        select.classList.toggle('chosen', Boolean(level));
+        update();
+      };
+      label.append(select);
+      rows.append(label);
+    }
+    details.append(title, rows);
+    main.append(details);
+  }
+  if (!main.children.length) main.textContent = 'No match. Add your own skill below.';
+  update();
+}
+
+find('form').onsubmit = event => {
+  event.preventDefault();
+  const field = find('form input');
+  const name = field.value.trim();
+  if (!name || name === '__proto__') return;
+  if (!Object.values(catalog).flat().some(item => item.toLowerCase() === name.toLowerCase())) catalog.Custom.push(name);
+  search.value = name;
+  field.value = '';
+  render();
+  main.querySelector('select')?.focus();
+};
+search.oninput = render;
+save.onclick = async () => {
+  const version = revision;
+  save.disabled = true;
+  try {
+    const result = await fetch('/skills', {method:'PUT', headers:{'Content-Type':'application/json'},body:JSON.stringify(skills)});
+    if (!result.ok) throw Error();
+    dirty = version !== revision;
+    status.textContent = dirty ? 'Unsaved changes' : 'Saved. Ask a new question to see your changes.';
+  } catch {
+    status.textContent = 'Could not save. Please retry.';
+  }
+  update();
+};
+window.onbeforeunload = event => { if (dirty) event.preventDefault(); };
+render();
+</script>
+</html>

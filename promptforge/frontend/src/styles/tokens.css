@@ -1,0 +1,41 @@
+:root {
+  /* Typography inspired by clean macOS / developer clipboard tools */
+  --font-sans: "DM Sans Variable", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-heading: "Bricolage Grotesque Variable", var(--font-sans);
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Matte Slate Canvas & Subtle Elevation */
+  --bg-canvas: #ffffff;
+  --bg-surface: #ffffff;
+  --bg-elevated: #f5f4fc;
+  --bg-hover: #f6f5fa;
+
+  /* Hairlines & Dashed Code Borders */
+  --border-hairline: #e4e3ed;
+  --border-dashed: #d9d8e3;
+  --border-focus: #6242dd;
+
+  /* Text Hierarchy */
+  --text-primary: #191829;
+  --text-secondary: #514e65;
+  --text-muted: #67647b;
+
+  /* Restrained Syntax & Interactive Accents */
+  --accent-sky: #6242dd;
+  --accent-sky-hover: #492ac2;
+  --accent-amber: #995018;
+  --accent-violet: #7145e8;
+
+  /* Diff & Status */
+  --diff-add-bg: rgba(52, 211, 153, 0.14);
+  --diff-add-fg: #076146;
+  --diff-del-bg: rgba(248, 113, 113, 0.15);
+  --diff-del-fg: #962e36;
+
+  --status-ok: #19a975;
+  --status-warn: #b06c06;
+  --status-err: #b53540;
+
+  --radius-sm: 6px;
+  --radius-md: 8px;
+}

@@ -1,0 +1,60 @@
+* { box-sizing: border-box }
+body { margin:0; color:#191933; background:#f7f7fc; font:16px/1.55 "DM Sans Variable", sans-serif }
+main { display:grid; grid-template-columns:290px minmax(0,1fr); max-width:1240px; margin:auto; padding:32px; height:100dvh; gap:32px }
+aside { align-self:center; padding:15px }
+img { display:block; width:100%; aspect-ratio:1; object-fit:cover; object-position:50% 15%; border-radius:50%; background:#dedbfa }
+h1,h2,strong { font-family:"Bricolage Grotesque Variable",sans-serif; letter-spacing:-.04em }
+h2 { margin:22px 0 0; font-size:26px }
+aside p,.intro p,footer { color:#5d6177 }
+aside p { margin:6px 0 24px }
+nav { display:grid; gap:14px }
+a,button { color:inherit; display:inline-flex; gap:10px; align-items:center; text-decoration:none; font:inherit; font-weight:550 }
+a:hover { color:#5333d4; text-decoration:underline }
+svg { width:19px; height:19px; flex:none }
+section { min-height:0; display:flex; flex-direction:column; background:white; border:1px solid #e5e4ef; border-radius:26px; box-shadow:0 15px 46px #34205808; padding:24px 36px }
+header { display:flex; align-items:center; justify-content:space-between; gap:12px; border-bottom:1px solid #ebeaf4; padding-bottom:18px }
+strong { font-size:20px }
+button { cursor:pointer; background:white; border:1px solid #dfdfec; border-radius:13px; padding:10px 14px; font-size:14px }
+button:hover { background:#f4f1ff; border-color:#b6aaed }
+button:disabled { opacity:.65; cursor:default }
+.log { overflow:auto; flex:1; min-height:0; padding:16px 6px; overflow-wrap:anywhere }
+.intro { display:flex; flex-direction:column; justify-content:center; min-height:100%; max-width:650px; margin:auto }
+h1 { font-size:clamp(36px,5vw,70px); line-height:1.1; margin:0; letter-spacing:-.065em }
+em { font:italic 1em Georgia,serif; color:#6543d7 }
+.intro p { max-width:47ch; font-size:18px }
+.suggestions { display:grid; grid-template-columns:repeat(2,1fr); gap:12px; margin-top:15px }
+.suggestions button { padding:18px 14px; text-align:left }
+.suggestions svg:first-child { color:#6946d4 }
+.suggestions svg:last-child { margin-left:auto; color:#78788b }
+.question { background:#efecff; width:fit-content; max-width:85%; margin-left:auto; padding:12px 18px; border-radius:19px 19px 4px 19px }
+.answer { white-space:pre-wrap; max-width:64ch }
+article { margin-bottom:30px }
+article small { display:block; color:#5d6177; margin-bottom:8px }
+article a,footer a { color:#5937c5 }
+.chip { margin:3px }
+form { display:flex; gap:10px; padding:10px 10px 10px 20px; border:1px solid #d5d2e9; border-radius:20px; box-shadow:0 6px 20px #3e248510 }
+form:focus-within { border-color:#6041cb }
+input { min-width:0; flex:1; border:none; outline:none; font:inherit }
+form button, form button:hover { background:#6041cb; color:white; padding:12px }
+footer { text-align:center; font-size:13px; margin-top:12px }
+@media(max-width:950px) {
+  main { grid-template-columns:1fr; grid-template-rows:auto minmax(0,1fr); padding:12px; gap:12px }
+  aside, nav { display:flex; align-items:center; gap:10px; padding:0 }
+  nav { margin-left:auto }
+  aside p { display:none }
+  img { width:44px }
+  h2 { font-size:19px; margin:0 }
+  section { padding:14px; border-radius:18px }
+  .suggestions { grid-template-columns:minmax(0, 1fr); gap:6px; margin-top:0 }
+  main { grid-template-columns:minmax(0,1fr) }
+  h1 { overflow-wrap:anywhere }
+  .intro { justify-content:safe center }
+  header button { flex-shrink:0 }
+  nav a { font-size:0; gap:0; padding:5px }
+  aside,nav { gap:5px }
+  nav { flex-shrink:0 }
+  .suggestions button { padding:10px }
+  .intro p { font-size:16px }
+  strong { font-size:17px }
+  header { padding-bottom:12px }
+}
