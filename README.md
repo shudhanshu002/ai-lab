@@ -30,6 +30,16 @@ An interactive first-person portfolio assistant that streams answers from Gemini
 
 ---
 
+### 3. ScopeSketch
+
+Turn a website brief into a launch map, estimate and editable client proposal. Plan locally or review the brief before sending it to Gemini. Save projects in the browser, compare quotes with duplicate drafts and export a PDF.
+
+[Explore ScopeSketch and run it locally](./scopesketch/README.md)
+
+![ScopeSketch website planner](./scopesketch/docs/planner.png)
+
+---
+
 ## Repository Structure
 
 ```text
@@ -40,6 +50,7 @@ An interactive first-person portfolio assistant that streams answers from Gemini
 │       └── ask-shudhanshu.png
 ├── promptforge/             # Structured AI prompt workbench (React + FastAPI)
 ├── ask-shudhanshu/          # Streaming AI portfolio assistant (React + FastAPI)
+├── scopesketch/             # Website planning and client proposals (React + FastAPI)
 ├── .gitignore
 └── README.md
 ```
